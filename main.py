@@ -51,14 +51,6 @@ def extract_profile(edges):
             x = center_x + edge_pixels[-1]
             profile_points.append([x - center_x, y])
 
-    if len(profile_points) == 0:
-        # Fallback: search entire image
-        for y in range(height):
-            row = edges[y, :]
-            edge_pixels = np.where(row > 0)[0]
-            if len(edge_pixels) > 0:
-                x = edge_pixels[-1]
-                profile_points.append([x - center_x, y])
 
     profile_points = np.array(profile_points)
 
